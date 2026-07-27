@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\InventoryOS.Domain\InventoryOS.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
