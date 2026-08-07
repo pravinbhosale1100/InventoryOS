@@ -1,4 +1,5 @@
 ﻿using InventoryOS.Domain.Entities;
+using InventoryOS.Domain.Entity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,7 @@ namespace InventoryOS.Infrastructure.Persistence
         public DbSet<User> Users => Set<User>();
 
         public DbSet<Role> Roles => Set<Role>();
+        public DbSet<InventoryTransaction> InventoryTransactions => Set<InventoryTransaction>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

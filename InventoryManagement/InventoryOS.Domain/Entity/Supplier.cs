@@ -27,7 +27,7 @@
         {
         }
 
-        public Supplier(
+        public Supplier(Guid id,
             string name,
             string? contactPerson,
             string? email,
@@ -38,7 +38,7 @@
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Supplier name is required.");
 
-            Id = Guid.NewGuid();
+            Id = id;
             Name = name.Trim();
             ContactPerson = contactPerson?.Trim();
             Email = email?.Trim();

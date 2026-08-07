@@ -17,8 +17,20 @@
         // Required by EF Core
         private Category()
         {
-        }
 
+        }
+        public Category(Guid id,string name, string? description)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Category name is required.");
+
+            Id = id;
+            Name = name.Trim();
+            Description = description?.Trim();
+            IsActive = true;
+            CreatedAt = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
+        }
         public Category(string name, string? description)
         {
             if (string.IsNullOrWhiteSpace(name))

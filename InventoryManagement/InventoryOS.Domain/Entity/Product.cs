@@ -34,6 +34,57 @@
         private Product()
         {
         }
+        public Product(
+            Guid id,
+            string name,
+            string sku,
+            string? description,
+            Guid categoryId,
+            Guid? supplierId,
+            string unitOfMeasure,
+            decimal minimumStock,
+            decimal sellingPrice,
+            decimal purchasePrice)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Product name is required.");
+
+            if (string.IsNullOrWhiteSpace(sku))
+                throw new ArgumentException("SKU is required.");
+
+            if (categoryId == Guid.Empty)
+                throw new ArgumentException("Category is required.");
+
+            if (string.IsNullOrWhiteSpace(unitOfMeasure))
+                throw new ArgumentException("Unit of measure is required.");
+
+            if (minimumStock < 0)
+                throw new ArgumentException("Minimum stock cannot be negative.");
+
+            if (sellingPrice < 0)
+                throw new ArgumentException("Selling price cannot be negative.");
+
+            if (purchasePrice < 0)
+                throw new ArgumentException("Purchase price cannot be negative.");
+
+            Id = id;
+            Name = name.Trim();
+            SKU = sku.Trim().ToUpper();
+            Description = description?.Trim();
+            CategoryId = categoryId;
+            SupplierId = supplierId;
+            UnitOfMeasure = unitOfMeasure.Trim();
+
+            CurrentStock = 0;
+            MinimumStock = minimumStock;
+            SellingPrice = sellingPrice;
+            PurchasePrice = purchasePrice;
+
+            IsActive = true;
+
+            CreatedAt = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
+        }
 
         public Product(
             string name,

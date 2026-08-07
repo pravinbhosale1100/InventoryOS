@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace InventoryOS.Application
 {
-    internal class DependencyInjection
+    public class DependencyInjection
     {
+
     }
 }

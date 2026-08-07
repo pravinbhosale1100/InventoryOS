@@ -24,7 +24,40 @@
         private User()
         {
         }
+        public User(Guid id,
+          string firstName,
+          string lastName,
+          string email,
+          string passwordHash,
+          Guid roleId)
+        {
+            if (string.IsNullOrWhiteSpace(firstName))
+                throw new ArgumentException("First name is required.");
 
+            if (string.IsNullOrWhiteSpace(lastName))
+                throw new ArgumentException("Last name is required.");
+
+            if (string.IsNullOrWhiteSpace(email))
+                throw new ArgumentException("Email is required.");
+
+            if (string.IsNullOrWhiteSpace(passwordHash))
+                throw new ArgumentException("Password hash is required.");
+
+            if (roleId == Guid.Empty)
+                throw new ArgumentException("Role is required.");
+
+            Id = id;
+            FirstName = firstName.Trim();
+            LastName = lastName.Trim();
+            Email = email.Trim().ToLower();
+            PasswordHash = passwordHash;
+            RoleId = roleId;
+
+            IsActive = true;
+
+            CreatedAt = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
+        }
         public User(
             string firstName,
             string lastName,

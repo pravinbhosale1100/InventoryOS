@@ -10,4 +10,14 @@
     <ProjectReference Include="..\InventoryOS.Domain\InventoryOS.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Categories\Queries\" />
+    <Folder Include="Inventory\DTOs\" />
+    <Folder Include="Inventory\Queries\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.1.1" />
+  </ItemGroup>
+
 </Project>

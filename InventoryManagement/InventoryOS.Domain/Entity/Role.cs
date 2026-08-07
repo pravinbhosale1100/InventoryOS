@@ -18,7 +18,20 @@
         private Role()
         {
         }
+        public Role(Guid id,string name, string? description)
+        {
+            if (id == Guid.Empty)
+                throw new ArgumentException("Id is required.");
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Role name is required.");
 
+            Id = id;
+            Name = name.Trim();
+            Description = description?.Trim();
+            IsActive = true;
+            CreatedAt = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
+        }
         public Role(string name, string? description)
         {
             if (string.IsNullOrWhiteSpace(name))

@@ -10,7 +10,7 @@ namespace InventoryOS.Application.Categories.Interfaces
     public interface ICategoryInterface
     {
         Task<bool> ExistsBynameAsync(string name, CancellationToken cancellationToken);
-        Task<bool> AddAsync(Category category, CancellationToken cancellationToken);
+        Task AddAsync(Category category, CancellationToken cancellationToken);
         Task<Category?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
         Task<List<Category>> GetAllAsync(CancellationToken cancellationToken);
         Task SaveChangesAsync(CancellationToken cancellationToken);
